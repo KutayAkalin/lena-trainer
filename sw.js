@@ -1,4 +1,4 @@
-const CACHE='lena-trainer-20270101-081851';
+const CACHE='lena-trainer-20270102-081813';
 const ASSETS=['trainer.html','manifest.webmanifest','icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=='lena-ses').map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
